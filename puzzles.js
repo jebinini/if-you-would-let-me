@@ -277,3 +277,45 @@ document.getElementById('crescent').addEventListener('click', () => {
 
   document.getElementById('memory').scrollTop = 0;
 });
+// Spotify playlist — upstairs bedroom window
+const musicWindow = document.createElement('button');
+
+musicWindow.id = 'musicWindow';
+musicWindow.setAttribute('aria-label', 'Our little playlist');
+
+document.getElementById('facade').appendChild(musicWindow);
+
+musicWindow.onclick = () => {
+  clearMedia();
+
+  document.getElementById('strip').hidden = true;
+  document.getElementById('draftTools').hidden = true;
+  popup.classList.remove('gallery');
+
+  document.getElementById('memoryTitle').textContent =
+    'what loving you sounds like.';
+
+  bodyBox.innerHTML = `
+    <div class="music-card">
+      <div class="music-symbol">♫</div>
+
+      <p class="music-caption">
+        in case you ever wondered what it sounds like
+        inside my head whenever i think of you.
+      </p>
+
+      <a class="spotify-link"
+         href="https://open.spotify.com/playlist/6SfGyH0MvfHQfo6AhTygtf"
+         target="_blank"
+         rel="noopener noreferrer">
+         Listen on Spotify
+      </a>
+
+      <p class="music-footer">
+        with all the love for you i have in me. ♡
+      </p>
+    </div>
+  `;
+
+  popup.showModal();
+};
