@@ -144,3 +144,20 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none}
     hyphens: auto;
     text-indent: 2em;
 }
+@media screen and (max-width: 768px) {
+    .intro h1 {
+        font-size: clamp(42px, 12vw, 58px);
+        line-height: 1.15;
+        letter-spacing: -0.025em;
+        text-align: center;
+        margin: 16px auto 22px;
+    }
+
+    .intro h1 br {
+        display: block;
+    }
+
+    .intro h1 i {
+        display: inline;
+    }
+}
