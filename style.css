@@ -161,3 +161,86 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none}
         display: inline;
     }
 }
+/* Clickable bedroom window */
+#musicWindow {
+    position: absolute;
+    left: 66%;
+    top: 31%;
+    width: 14%;
+    height: 14%;
+    background: transparent;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    padding: 0;
+    touch-action: manipulation;
+    transition: all 0.5s ease;
+}
+
+#musicWindow:hover,
+#musicWindow:focus-visible {
+    background: rgba(255, 218, 161, 0.12);
+    box-shadow:
+        0 0 35px rgba(255, 199, 105, 0.5),
+        inset 0 0 25px rgba(255, 216, 146, 0.35);
+    transform: none;
+}
+
+/* Playlist card */
+.music-card {
+    text-align: center;
+    padding: 15px 10px;
+}
+
+.music-symbol {
+    font-size: 52px;
+    color: #ffdaa1;
+    animation: musicGlow 3s ease-in-out infinite;
+}
+
+.music-caption {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 19px;
+    line-height: 1.7;
+    color: #fff3db;
+    max-width: 390px;
+    margin: 20px auto 30px;
+}
+
+.spotify-link {
+    display: inline-block;
+    background: #ffdaa1;
+    color: #102239;
+    padding: 15px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    transition: all 0.3s ease;
+}
+
+.spotify-link:hover {
+    background: #ffebc9;
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px #ffdaa140;
+}
+
+.music-footer {
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-style: italic;
+    color: #ffdaa1;
+    margin-top: 35px;
+}
+
+@keyframes musicGlow {
+    0%, 100% {
+        opacity: 0.6;
+    }
+
+    50% {
+        opacity: 1;
+        text-shadow: 0 0 20px #ffdaa1;
+    }
+}
