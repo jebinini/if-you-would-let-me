@@ -244,3 +244,44 @@ img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none}
         text-shadow: 0 0 20px #ffdaa1;
     }
 }
+/* Floating music control */
+#musicControl {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid #ffdaa180;
+    background: #102239ed;
+    color: #ffdaa1;
+    font-size: 23px;
+    cursor: pointer;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 20px #00000030;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(8px);
+}
+
+#musicControl:hover {
+    background: #203958;
+    box-shadow: 0 0 18px #ffdaa150;
+    transform: translateY(-3px);
+}
+
+#musicControl[hidden] {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    #musicControl {
+        bottom: 16px;
+        right: 16px;
+        width: 42px;
+        height: 42px;
+        font-size: 20px;
+    }
+}
