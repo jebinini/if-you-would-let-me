@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en-GB">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>If you would let me</title>
+<link rel="stylesheet" href="style.css">
+<div id="night"></div><div id="flies" aria-hidden="true"></div>
+<header><button class="mark" onclick="show('cover')" aria-label="Return to the house"><svg viewBox="0 0 30 24" style="width:32px;color:#ffdaa1"><rect x="1" y="3" width="28" height="19" rx="2"/><path d="M2 5l13 10L28 5M2 21l9-9m8 0 9 9"/><path fill="#ffdaa1" d="M15 16l-4-4q-1-4 4-2 5-2 4 2Z"/></svg>For you</button>
+<button id="lights" aria-label="Toggle fireflies" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M10 4Q11 12 18 13Q11 14 10 22Q9 14 2 13Q9 12 10 4ZM19 1v7M16 4.5h6"/></svg></button></header>
+<section id="entry">
+<div id="drawing" aria-hidden="true"></div>
+<div id="layout"><div class="intro">
+<div class="date">CHRISTMAS · 2026</div>
+<h1>For my <br><i>engineer.</i></h1>
+<p>Add the month, day and year you were born to unlock the front door.</p>
+<button id="hint">Need a hint?</button></div>
+<div id="calc" aria-label="Calculator">
+<div id="brand"><span><svg viewBox="0 0 24 24"><path d="M12 21L3 12C-4 4 7 0 12 7C17 0 28 4 21 12Z"/></svg>ME-0703</span><div id="solar"></div></div>
+<div id="lcd" aria-live="polite"><span id="msg">M + D + YYYY</span><output id="screen">0</output></div>
+<div id="keys"></div></div></div></section>
+<section hidden id="lock" class="scene"><div>
+<h2>A little leverage</h2>
+<p>For Christmas Day, aim for 25 N·m. Slide the 100 N force along the handle to unlock the door.</p>
+<svg id="lever" viewBox="0 0 440 175" aria-hidden="true">
+<path d="M40 98H400" stroke-width="18" stroke="#baa173"/><circle cx="40" cy="98" r="25" fill="#132840"/><circle cx="40" cy="98" r="8"/>
+<path d="M220 125v14M40 128v9m72-9v9m72-9v9m72-9v9m72-9v9m72-9v9" />
+<g font-size="16" fill="#fff2dc" text-anchor="middle" stroke="none"><text x="40" y="160">0</text><text x="112" y="160">10</text><text x="184" y="160">20</text><text x="256" y="160">30</text><text x="328" y="160">40</text><text x="400" y="160">50 cm</text></g>
+<g id="pointer"><text y="20" stroke="none" fill="#fff2dc" font-size="18" text-anchor="middle">100 N</text><path d="M0 30V78m-10-11L0 78 10 67"/><circle cy="98" r="10" fill="#c4503b"/></g></svg>
+<input type="range" min="0" max="50" step="5" value="10" id="force" aria-label="Distance from pivot in centimetres">
+<output id="meter" aria-live="polite"></output>
+<button class="gold" id="release" disabled>Latch locked</button>
+<p><button id="help">Need a hint?</button></p></div></section>
+<section hidden id="lamp" class="scene"><div><h2>One more thing.</h2>
+<button id="pull" aria-label="Pull the lamp chain"><svg viewBox="0 0 280 290">
+<path d="M140 100V247M87 254Q140 227 193 254V263H87Z" fill="#b18451" stroke-width="7"/>
+<g id="chain"><path d="M192 120v86" stroke-dasharray="1 5"/><circle cx="192" cy="211" r="7" fill="#ffdc91"/></g>
+<path id="shade" d="M79 32Q140 20 201 32L240 139Q140 155 40 139Z" fill="#916444"/>
+<path d="M79 32Q140 45 201 32M95 40L67 132M117 43L105 136M140 44V138M163 43L175 136M185 40L213 132" opacity=".55"/></svg>Pull the chain</button></div></section>
+<section hidden id="cover"><div><div class="date">CHRISTMAS · 2026</div><h1>If you would<br><i>let me.</i></h1>
+</div>
+<div id="facade">
+<button class="spark" id="firstStar" aria-label="Upper-left parol · Art timelapse" aria-haspopup="dialog"></button>
+<button class="spark" id="secondStar" aria-label="Upper-right parol · Video" aria-haspopup="dialog"></button>
+<button class="spark" id="thirdStar" aria-label="Lower-left parol · Our gallery" aria-haspopup="dialog"></button>
+<button class="spark" id="crescent" aria-label="Moon · A little note" aria-haspopup="dialog"></button>
+
+<button id="door" aria-label="Open the front door" onclick="show('lock')"></button>
+</div></section>
+<section hidden id="letter"><article>
+<!-- LETTER TEXT -->
+<h2>Merry Christmas!</h2>
+<p>I’m not sure if this can be considered a Christmas gift. I ended up writing this either because I’ve been thinking of gifts I could give you but haven’t settled on any, or because it was a spur-of-the-moment thing. Blame <i>Ebe Dancel</i>.</p>
+<p>Anyway,</p>
+<p>We’ve always joked (and even gotten upset) about how we keep pointing fingers at each other whenever it comes to talking openly about our feelings. I guess <i>it’s time</i>.</p>
+<p>I wrote this letter not because I thought you would consider my confessing my feelings for you a grand gesture, but because I thought it was something ordinary an ordinary human being could do to show you how my all-too-mundane world sees your existence—not through its rose-coloured glasses but through its anti-radiation, astigmatism-correcting prescription glasses.</p>
+<p>You’re someone I didn’t expect to come knocking at my door, to be frank. But never did I think of you as an intruder. You were a stranger whom I later came to consider a visitor, one whom I quickly and willingly welcomed into my living room, whose eyes I began letting roam over my most prized possessions—those that looked good or perfect, those that were worthy of praise.</p>
+<p>Then I thought of offering you something—some food or a refreshment of some sort. I whispered to myself in the kitchen as I scrambled about, looking for anything I could find, only to realise how little I had. I stopped. You were there. I saw you standing in the doorway, giving me a questioning look as if asking for permission to help me. I nibbled on my lip and surveyed the mess I had made. I ended up answering yes in a whisper. We sat at the kitchen table, munching quietly, before you shot me a question. I almost choked on my food. I hadn’t expected you—whose very existence seemed all too otherworldly to me—to be asking me such a thing.</p>
+<p>Because I thought you were just lost. You might have gone to the wrong house, or perhaps you were someone who lived nearby and was so bored that you went around knocking on your neighbours’ doors for fun.</p>
+<p>Hours passed, and we talked endlessly. It was already late when it dawned on me that I couldn’t remember the last time I had someone over. I didn’t even know if there had ever been a ‘last time’. You must have been the first.</p>
+<p>I glanced at the sky outside. The way it was coloured a deep blue made me sad. It meant it was time for you to leave. But just as I was about to stand up, thinking you would mirror me, you proved me wrong. You asked me another question, and it didn’t seem like it would be the last.</p>
+<p>Then we went upstairs, and I led you to my room, the heart of my home—where I had bared myself countless times, in all my mediocre beauty and truthful ugliness. I took a deep breath as I let you peek inside. I watched your stance closely, waiting to see if you would step back—<i>you didn’t</i>. Instead, you opened the door wider—leaving me in the hallway.</p>
+<p>You sat there on the edge of my bed. You stared up at me with anticipation. You smiled too widely, as if the walls of my room weren’t screaming at you about all the imperfections of mine they had witnessed throughout my life.</p>
+<p><i>Ah.</i></p>
+<p>My gut feeling was right.</p>
+<p>There truly was something about you.</p>
+<p>Something about the way you looked at me when I opened the door for you. Something about the way you talked to me when I asked you who you were in the living room. Something about the way you leaned in and tilted your head when I whispered in the kitchen. Something about the way your eyes stayed on me with a glint of interest, barely paying any mind to the ticking of the clock.</p>
+<p>You looked happy to see me despite it being our first meeting. You talked to me with such gentleness before you had even heard how much of an annoying chatterbox I could be. You tried to see through me, unbothered by the possibility that my answer might take you aback.</p>
+<p>Again, there was indeed something about you—something about the way you sat so peacefully on my bed, inside the heart of my home.</p>
+<p>You fit in it. I didn’t want you to move. I wanted you to let my eyes linger on you a little longer, <i>in awe</i>. And you did.</p>
+<p>Suddenly, I noticed a change in the way my bedside lamp illuminated the room—how gloriously it shone upon your face. It was as if it were trying to show me something.</p>
+<p>It was <i>love</i>.</p>
+<p>And it began to make me want you to stay. It made me want you to watch my favourite shows in the living room with me. It made me want you to keep me from burning down the kitchen because of my non-existent cooking skills. It made me want you to be <i>just there</i>—for another week, a month if that would be okay, a year if that wouldn’t be too much, or a lifetime.</p>
+<p>I want to make my whole life all about you—to fill it with the songs I associate with you, with the words your wondrous mind gives voice to, with the blinding light your presence emits.</p>
+<p>With all the love for you I have in me.</p>
+<p>I vow to live long loving you—a privilege the likes of which I have never known—<i>if you would let me</i>.</p>
+<div class="end"><button class="gold" onclick="show('lamp')">Go to the bedside lamp</button><button class="homeLink" onclick="show('cover')">Back to the house</button></div></article></section>
+<section hidden id="art"><img id="piece" src="art.webp" alt="My portrait of you in glasses and a black shirt, signed in gold" draggable="false"><p>“You fit in it.”</p>
+
+<button onclick="show('letter')">Read again</button><button class="homeLink" onclick="show('cover')">Back to the house</button></section>
+<dialog id="memory" aria-labelledby="memoryTitle">
+<button id="dismiss" aria-label="Close and return to the house" autofocus>×</button>
+<h2 id="memoryTitle"></h2>
+<div id="memoryBody"></div>
+<div hidden id="strip"><nav aria-label="Our gallery"><button id="frame0" type="button"><span class="tile" aria-hidden="true"></span>Video</button><button id="frame1" type="button"><span class="tile" aria-hidden="true"></span>Photo 1</button><button id="frame2" type="button"><span class="tile" aria-hidden="true"></span>Photo 2</button></nav><span id="position" aria-live="polite"></span></div>
+<div id="draftTools">
+<input type="file" id="chooseFile" hidden>
+<textarea hidden id="writeNote" aria-label="Your moon note" placeholder="Write your note here…"></textarea>
+<button class="gold" id="previewItem"></button>
+<small id="draftStatus" aria-live="polite"></small>
+</div>
+</dialog>
+<script src="puzzles.js"></script></html>
