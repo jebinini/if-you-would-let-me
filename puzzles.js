@@ -319,3 +319,112 @@ musicWindow.onclick = () => {
 
   popup.showModal();
 };
+// Background music for the letter
+const loveSong = new Audio('Running Out of Songs.mp3');
+
+loveSong.loop = true;
+loveSong.volume = 0;
+loveSong.preload = 'auto';
+
+let fadeTimer;
+let musicPaused = false;
+
+// Create music control
+const musicControl = document.createElement('button');
+
+musicControl.id = 'musicControl';
+musicControl.innerHTML = '♫';
+musicControl.title = 'Pause music';
+musicControl.setAttribute('aria-label', 'Pause music');
+musicControl.hidden = true;
+
+document.body.appendChild(musicControl);
+
+// Gradually fade music in
+function fadeInMusic() {
+    clearInterval(fadeTimer);
+
+    loveSong.play().then(() => {
+        musicControl.innerHTML = '♫';
+        musicControl.title = 'Pause music';
+        musicControl.setAttribute('aria-label', 'Pause music');
+
+        if (musicPaused || musicControl.hidden) return;
+
+        fadeTimer = setInterval(() => {
+            loveSong.volume = Math.min(
+                loveSong.volume + 0.01, 0.35
+            );
+
+            if (loveSong.volume >= 0.35) {
+                clearInterval(fadeTimer);
+            }
+        }, 100);
+    }).catch(() => {
+        musicControl.innerHTML = '▷';
+        musicControl.title = 'Play music';
+        musicControl.setAttribute('aria-label', 'Play music');
+        musicPaused = true;
+    });
+}
+
+// Gradually fade music out
+function fadeOutMusic() {
+    clearInterval(fadeTimer);
+
+    fadeTimer = setInterval(() => {
+        loveSong.volume = Math.max(
+            loveSong.volume - 0.01, 0
+        );
+
+        if (loveSong.volume <= 0) {
+            clearInterval(fadeTimer);
+            loveSong.pause();
+            loveSong.currentTime = 0;
+        }
+    }, 60);
+}
+
+// Start when the letter is opened
+document.getElementById('release')
+.addEventListener('click', () => {
+    musicPaused = false;
+    musicControl.hidden = false;
+    fadeInMusic();
+});
+
+// Pause and resume button
+musicControl.onclick = () => {
+    if (!loveSong.paused && !musicPaused) {
+        clearInterval(fadeTimer);
+        loveSong.pause();
+        musicPaused = true;
+        musicControl.innerHTML = '▷';
+        musicControl.title = 'Play music';
+        musicControl.setAttribute('aria-label', 'Play music');
+    } else {
+        musicPaused = false;
+        fadeInMusic();
+    }
+};
+
+// Monitor navigation between sections
+const musicObserver = new MutationObserver(() => {
+    const isReading =
+        !document.getElementById('letter').hidden ||
+        !document.getElementById('lamp').hidden ||
+        !document.getElementById('art').hidden;
+
+    if (!isReading && !musicControl.hidden) {
+        musicControl.hidden = true;
+        musicPaused = true;
+        fadeOutMusic();
+    }
+});
+
+document.querySelectorAll('section').forEach(section => {
+    musicObserver.observe(section, {
+        attributes: true,
+        attributeFilter: ['hidden']
+    });
+});
