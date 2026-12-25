@@ -138,3 +138,9 @@ body:has(#cover:not([hidden])) header button{pointer-events:auto}
 /* Keep direct gestures on images at their displayed scale. */
 #cover,#art,#memory.gallery #memoryBody:has(img),#strip,img{touch-action:pan-y}
 img{-webkit-touch-callout:none;-webkit-user-drag:none;user-select:none}
+#letter article p {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+    text-indent: 2em;
+}
