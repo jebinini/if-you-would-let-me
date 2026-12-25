@@ -230,3 +230,50 @@ popup.addEventListener('touchend',e=>{
  touchStart=null
  if(Math.abs(x)>45&&Math.abs(x)>1.6*Math.abs(y))selectSlide(slide+(x<0?1:-1))
 },{passive:true})
+memories.crescent.text = `**hi baby! ♡**
+
+if you’re reading this, congratulations!
+
+you’ve successfully made it to the part of the internet that exists solely because i am ridiculously in love with you. *tignan mo, nasabi ko na oh!!!! HAHAHAHAHA KILIG KA 'NO?*
+
+i could’ve just sent you a long, cheesy message like a normal person, but unfortunately for both of us, i have access to the internet, a little creativity, and an unhealthy amount of affection for you. *AYIEEEEE*
+
+so, i made you a website. because apparently, saying “i love you” isn’t enough anymore. i have to code it into existence.
+
+anyway, consider this your little corner of the internet. made with love, a questionable amount of patience, and several moments of wondering why something wasn’t working when it literally worked five minutes ago.
+
+i hope this makes you smile as much as you make me smile just by existing.
+
+**i love you.**
+**HOLY HELL.**
+**an embarrassing amount, actually.**
+
+yours, unfortunately for you,
+your favourite headache. ♡
+
+PS: share mo sa iba, idc!!! it shows how much i love you :3`;
+
+document.getElementById('crescent').addEventListener('click', () => {
+  const note = document.getElementById('moonText');
+  if (!note) return;
+
+  note.replaceChildren();
+
+  for (const part of memories.crescent.text.split(/(\*\*[^*]+\*\*|\*[^*]+\*)/g)) {
+    if (!part.startsWith('*')) {
+      note.append(part);
+      continue;
+    }
+
+    const bold = part.startsWith('**');
+    const span = document.createElement(bold ? 'strong' : 'em');
+
+    span.textContent = bold
+      ? part.slice(2, -2)
+      : part.slice(1, -1);
+
+    note.append(span);
+  }
+
+  document.getElementById('memory').scrollTop = 0;
+});
