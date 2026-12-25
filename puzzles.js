@@ -108,14 +108,14 @@ lights.onclick=()=>{flies.hidden=!flies.hidden;lights.setAttribute('aria-pressed
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)lights.click()
 // Fill in these filenames and the note before sharing. Use empty strings for preview mode.
 const memories = {
-  firstStar:  {title:'How I drew you', type:'video', src:'timelapse.mp4'},
-  secondStar: {title:'For you', type:'video', src:'video.mp4',caption:'i showed this to you before, right? hahaha. you thought it was the main gift ‘no? 🤪'},
+  firstStar:  {title:'through my eyes.', type:'video', src:'timelapse.mp4'},
+  secondStar: {title:'a little something.', type:'video', src:'video.mp4',caption:'i showed this to you before, right? hahaha. you thought it was the main gift ‘no? 🤪'},
   thirdStar: {items:[
-    {title:'Us',type:'video',src:'us.mp4'},
-    {title:'Us',type:'img',src:'us-1.webp'},
-    {title:'Us',type:'img',src:'us-2.webp'}
+    {title:'us.',type:'video',src:'us.mp4'},
+    {title:'us.',type:'img',src:'us-1.webp'},
+    {title:'us.',type:'img',src:'us-2.webp'}
   ]},
-  crescent:   {title:'A little note', type:'note', text:``}
+  crescent:   {title:'mi amor.', type:'note', text:``}
 }
 const popup=el('memory'), bodyBox=el('memoryBody'), picker=el('chooseFile'), noteBox=el('writeNote')
 let current
